@@ -18,6 +18,7 @@ const weekLabels: Record<number, string> = {
   9: "Week 9 — Assignment 9",
   10: "Week 10 — Assignment 10",
   11: "Week 11 — Assignment 11",
+  12: "Week 12: Assignment 12",
 };
 
 export default function App() {
@@ -62,7 +63,7 @@ export default function App() {
   };
 
   const startTest = (
-    mode: 'week1' | 'week2' | 'week3' | 'week4' | 'week5' | 'week6' | 'week7' | 'week8' | 'week9' | 'week10' | 'week11' | 'full' | 'range' | 'wrong',
+    mode: 'week1' | 'week2' | 'week3' | 'week4' | 'week5' | 'week6' | 'week7' | 'week8' | 'week9' | 'week10' | 'week11' | 'week12' | 'full' | 'range' | 'wrong',
     customRange?: { start: number; end: number }
   ) => {
     let selected: Question[] = [];
@@ -79,7 +80,8 @@ export default function App() {
     else if (mode === 'week9') { selected = questions.filter(q => q.week === 9); title = "Week 9 — Assignment 9"; }
     else if (mode === 'week10') { selected = questions.filter(q => q.week === 10); title = "Week 10 — Assignment 10"; }
     else if (mode === 'week11') { selected = questions.filter(q => q.week === 11); title = "Week 11 — Assignment 11"; }
-    else if (mode === 'full') { selected = [...questions]; title = "Full Week 1–11 Test"; }
+    else if (mode === 'week12') { selected = questions.filter(q => q.week === 12); title = "Week 12: Assignment 12"; }
+    else if (mode === 'full') { selected = [...questions]; title = "Full Week 1–12 Test"; }
     else if (mode === 'range') {
       const s = Math.min(customRange?.start || rangeStart, customRange?.end || rangeEnd);
       const e = Math.max(customRange?.start || rangeStart, customRange?.end || rangeEnd);
@@ -162,7 +164,7 @@ export default function App() {
         <div className="max-w-4xl mx-auto text-center mt-6 space-y-8">
           <div>
             <h1 className="text-4xl md:text-5xl font-bold text-cyan-accent mb-2 tracking-tight">NPTEL Cyber Security</h1>
-            <p className="text-gray-400 text-sm md:text-base">Comprehensive practice and revision portal for Weeks 1 to 11 (110 Questions)</p>
+            <p className="text-gray-400 text-sm md:text-base">Comprehensive practice and revision portal for Weeks 1 to 12 (120 Questions)</p>
           </div>
 
           {/* Mode Selector Tabs */}
@@ -222,7 +224,7 @@ export default function App() {
                       onChange={(e) => setRangeStart(Number(e.target.value))}
                       className="w-full bg-navy-900 border border-navy-700 rounded-lg p-3 text-white text-sm font-semibold focus:outline-none focus:border-cyan-accent cursor-pointer"
                     >
-                      {Array.from({ length: 11 }, (_, i) => i + 1).map((w) => (
+                      {Array.from({ length: 12 }, (_, i) => i + 1).map((w) => (
                         <option key={w} value={w}>
                           Week {w} (Questions {(w - 1) * 10 + 1}–{w * 10})
                         </option>
@@ -237,7 +239,7 @@ export default function App() {
                       onChange={(e) => setRangeEnd(Number(e.target.value))}
                       className="w-full bg-navy-900 border border-navy-700 rounded-lg p-3 text-white text-sm font-semibold focus:outline-none focus:border-cyan-accent cursor-pointer"
                     >
-                      {Array.from({ length: 11 }, (_, i) => i + 1).map((w) => (
+                      {Array.from({ length: 12 }, (_, i) => i + 1).map((w) => (
                         <option key={w} value={w}>
                           Week {w} (Questions {(w - 1) * 10 + 1}–{w * 10})
                         </option>
@@ -272,10 +274,10 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setRangeStart(6); setRangeEnd(11); }}
+                    onClick={() => { setRangeStart(6); setRangeEnd(12); }}
                     className="px-2.5 py-1 rounded bg-navy-900 hover:bg-navy-700 border border-navy-700 hover:border-cyan-accent transition-colors cursor-pointer"
                   >
-                    Weeks 6–11
+                    Weeks 6–12
                   </button>
                 </div>
 
@@ -354,9 +356,13 @@ export default function App() {
                     <span className="text-xl font-semibold group-hover:text-cyan-accent transition-colors">Week 11 — Assignment 11</span>
                     <span className="text-sm text-gray-400">10 Questions</span>
                   </button>
+                  <button className="card hover:border-cyan-accent transition-colors flex flex-col items-center justify-center p-8 space-y-2 group cursor-pointer" onClick={() => startTest('week12')}>
+                    <span className="text-xl font-semibold group-hover:text-cyan-accent transition-colors">Week 12: Assignment 12</span>
+                    <span className="text-sm text-gray-400">10 Questions</span>
+                  </button>
                   <button className="card hover:border-cyan-accent transition-colors flex flex-col items-center justify-center p-8 space-y-2 group md:col-span-2 bg-navy-800 cursor-pointer" onClick={() => startTest('full')}>
-                    <span className="text-xl font-semibold group-hover:text-cyan-accent transition-colors">Full Week 1–11 Test</span>
-                    <span className="text-sm text-gray-400">110 Questions</span>
+                    <span className="text-xl font-semibold group-hover:text-cyan-accent transition-colors">Full Week 1–12 Test</span>
+                    <span className="text-sm text-gray-400">120 Questions</span>
                   </button>
                 </div>
               </div>
@@ -376,9 +382,9 @@ export default function App() {
                       : 'bg-navy-800 text-gray-300 hover:bg-navy-700 hover:text-white border border-navy-700'
                   }`}
                 >
-                  All Weeks (110)
+                  All Weeks (120)
                 </button>
-                {Array.from({ length: 11 }, (_, i) => i + 1).map((w) => (
+                {Array.from({ length: 12 }, (_, i) => i + 1).map((w) => (
                   <button
                     key={w}
                     onClick={() => setStudyWeek(w)}
@@ -409,8 +415,8 @@ export default function App() {
                       <p className="text-xs text-gray-400">10 Questions • Quick Revision</p>
                     </div>
                     <button
-                      disabled={studyWeek === 11}
-                      onClick={() => setStudyWeek((prev) => (typeof prev === 'number' && prev < 11 ? prev + 1 : prev))}
+                      disabled={studyWeek === 12}
+                      onClick={() => setStudyWeek((prev) => (typeof prev === 'number' && prev < 12 ? prev + 1 : prev))}
                       className="btn-secondary text-xs md:text-sm px-4 py-2 w-full sm:w-auto disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                     >
                       Next Week →
@@ -418,8 +424,8 @@ export default function App() {
                   </>
                 ) : (
                   <div className="text-center w-full py-1">
-                    <h3 className="font-bold text-lg md:text-xl text-cyan-accent">All Weeks (Weeks 1–11)</h3>
-                    <p className="text-xs text-gray-400">110 Questions • Continuous Scroll & Complete Study Guide</p>
+                    <h3 className="font-bold text-lg md:text-xl text-cyan-accent">All Weeks (Weeks 1–12)</h3>
+                    <p className="text-xs text-gray-400">120 Questions • Continuous Scroll & Complete Study Guide</p>
                   </div>
                 )}
               </div>
